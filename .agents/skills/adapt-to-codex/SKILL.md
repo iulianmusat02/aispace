@@ -23,12 +23,16 @@ Generez `AGENTS.md` la rădăcină din `CLAUDE.md`: textul rămâne identic, cu 
 
 Pentru fiecare folder din `.claude/skills/` (în afară de `adapt-to-codex`) creez `.agents/skills/<nume>/` cu `SKILL.md` adaptat și cu eventualele fișiere ajutătoare copiate. Păstrez neschimbate `name` (= numele folderului) și `description`, adaug doar înlocuirile din tabel în corp. Dacă un skill nu are `name` și `description` valide, îl sar și îl raportez.
 
+**Sandbox**: Codex poate trata `.agents/skills/` ca director protejat și blochează scrierea (se întâmplă în aplicație). Scriu întâi `AGENTS.md`; dacă `.agents/skills/` e blocat, cer userul să aprobe accesul punctual la acel folder, o singură dată, și continui după aprobare, fără să caut ocoliri.
+
+**Fără rescrieri mecanice peste tot**: transformarea e un înlocuitor pe tokeni întregi (vezi regula de mai sus), nu un `sed` global. Verific că, în afară de comenzi și de numele uneltelor din tabel, textul rămâne identic cu sursa (de exemplu cu `diff` între sursă și copie); dacă apare orice altă diferență, o repar din sursă. Numărul de skill-uri generate trebuie să fie egal cu numărul de foldere din `.claude/skills/` (fără `adapt-to-codex`); spun cifra și numele celor generate.
+
 ## Înlocuirile (aceleași pentru `AGENTS.md` și pentru skill-uri)
 
 | În textul Claude | În versiunea Codex |
 |---|---|
 | `AskUserQuestion` (întrebare cu butoane) | întrebare cu variante numerotate în chat; aștept răspunsul userului (număr sau text) înainte să continui. Nu dictez cuvântul de răspuns |
-| Skill tool, `/nume` | `$nume` sau `/skills`; sau citesc `.agents/skills/<nume>/SKILL.md` și urmez pașii |
+| Skill tool, `/nume` | `$nume` sau `/skills`; sau citesc `.agents/skills/<nume>/SKILL.md` și urmez pașii. **Înlocuiesc doar o comandă întreagă**: `/nume` unde `nume` e exact numele unui skill din `.claude/skills/`, iar caracterul dinainte nu e literă, cifră sau `/ . _ -`, iar după nume nu urmează literă, cifră, `/ _ -` sau un punct urmat de literă/cifră (un punct de sfârșit de propoziție nu contează; regex: `(?<![A-Za-z0-9_./-])/(nume)(?![A-Za-z0-9_/-]|\.[A-Za-z0-9])`). Segmentele de cale rămân neatinse: `reference/sync-conflicts.md`, `.claude/skills/sync/`, `scripts/process.sh` nu se schimbă |
 | `ToolSearch`, registry de MCP, `mcp__…` | conectorii și MCP-urile pe care le are Codex acum; dacă nu e clar ce e conectat, întreb userul |
 | Extensia Claude în Chrome | uneltele de browser ale Codex, dacă există; altfel pasul rămâne manual și îl spun |
 | `.claude/skills/<nume>/` când e citit | `.agents/skills/<nume>/` |

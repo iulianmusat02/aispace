@@ -4,7 +4,7 @@ Citit de skill-ul `/process` și oricând întreabă userul dacă un tool e sigu
 
 **Cum să-l folosesc:** verificat de la sursă pe **2026-10-04**, din pagini oficiale ale furnizorilor, prin cercetare automată. Unde pagina n-a putut fi citită, scrie „neverificat". Nu completez din memorie. Termenii se schimbă: după 6 luni sau înainte de un client sensibil, re-verific și actualizez rândul (cu data și sursa).
 
-**Regulă de decizie:** dacă prin automatizare nu trec date personale sau confidențiale (ex. poze de legume), orice furnizor e acceptabil. Cu date personale/confidențiale: doar „OK cu rezerve", respectând condițiile. Orice LLM din lanț (inclusiv Claude) trebuie să apară în DPA-ul și lista de subprocesori ai clientului. Consimțământul pentru înregistrarea apelurilor/ședințelor e al agenției, la orice furnizor.
+**Regulă de decizie:** dacă prin automatizare nu trec date personale sau confidențiale (ex. imagini de produs), orice furnizor e acceptabil. Cu date personale/confidențiale: doar „OK cu rezerve", respectând condițiile. Orice LLM din lanț (inclusiv Claude) trebuie să apară în DPA-ul și lista de subprocesori ai clientului. Consimțământul pentru înregistrarea apelurilor/ședințelor e al agenției, la orice furnizor.
 
 Verdicte: **OK** = utilizabil cu condițiile din coloana a 3-a · **Acord** = doar cu opt-out/contract enterprise · **Nu** = nu pentru date de client · **Neclar** = n-am putut verifica.
 

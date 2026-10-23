@@ -401,7 +401,7 @@
   const SCENES = [
     { id: 'question', title: 'Pui o întrebare', intro: 'Ce face Claude din clipa în care întrebi ceva până primești răspunsul.',
       beats: [
-        { say: 'Deschizi Claude Code și întrebi: „Cât costă un coș de legume?"', room: 'desk', do: [['spawn', 'claude', 'entrance'], ['walk', 'claude', 'desk']] },
+        { say: 'Deschizi Claude Code și întrebi: „Care e statusul comenzilor din această săptămână?"', room: 'desk', do: [['spawn', 'claude', 'entrance'], ['walk', 'claude', 'desk']] },
         { say: 'Întâi citește regulile de la recepție. Le citește la începutul fiecărei sesiuni.', room: 'desk', do: [['note', 'rules', 'counter', 'CLAUDE.md'], ['pick', 'rules', 'claude']] },
         { say: 'Apoi merge la raftul potrivit. Prețurile stau în cunoștințele firmei.', room: 'library', do: [['hide', 'rules'], ['walk', 'claude', 'shelf']] },
         { say: 'Ia de acolo doar ce îi trebuie.', room: 'library', do: [['note', 'answer', 'shelf', 'prețuri'], ['pick', 'answer', 'claude']] },

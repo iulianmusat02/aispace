@@ -56,7 +56,7 @@ Caut eu, nu întreb din reflex. Verific, în ordine:
 ### Compliance
 
 Cât de strict e verdictul depinde de date:
-- **Fără date personale sau confidențiale** (poze de legume, texte publice): orice furnizor e acceptabil; contează calitatea și costul.
+- **Fără date personale sau confidențiale** (imagini de produs, texte publice): orice furnizor e acceptabil; contează calitatea și costul.
 - **Cu date personale sau confidențiale** (clienți finali, emailuri, apeluri, produse nelansate): doar furnizorii cu verdict „OK" din `reference/compliance.md`, respectând condițiile lor.
 
 Caut furnizorul în `reference/compliance.md`:

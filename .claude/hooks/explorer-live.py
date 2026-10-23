@@ -41,7 +41,7 @@ def git(*args):
 
 
 def person():
-    """Numele din „## Me" (my-context/profile.md): „**Iulian** — ..." sau „Iulian, co-fondator ..."; altfel userul git."""
+    """Numele din „## Me" (my-context/profile.md): „**Nume** — ..." sau „Nume, rol ..."; altfel userul git."""
     me = section(read(os.path.join(ROOT, "my-context/profile.md")), "Me")
     first = next((l.strip() for l in re.sub(r"<!--.*?-->", "", me, flags=re.S).splitlines()
                   if l.strip() and not l.strip().startswith("-")), "")
@@ -542,7 +542,7 @@ def gather():
             slug = re.sub(r"[^a-z0-9-]", "", name.lower().replace(" ", "-"))
             card = read(os.path.join(ROOT, f"team/people/{slug}.md")) or read(os.path.join(ROOT, f"my-context/people/{slug}.md"))
             t = re.search(r"^# (.+)$", card, re.M)
-            if t and re.fullmatch(r"[a-z0-9-]+", name):  # rândul are doar slug-ul ([[costel-musat]]): iau numele din fișă
+            if t and re.fullmatch(r"[a-z0-9-]+", name):  # rândul are doar slug-ul ([[prenume-nume]]): iau numele din fișă
                 name = strip_md(t.group(1))
             if name.lower() in seen:
                 continue
