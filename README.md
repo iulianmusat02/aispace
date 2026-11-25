@@ -45,6 +45,7 @@ Sistem personal de task management + memorie de lucru pentru Claude Code, folosi
 
 Nu trebuie rulat nimic manual. Deschide folderul cu Claude Code — la prima interacțiune, `CLAUDE.md` verifică dacă `my-context/profile.md` există. Dacă nu există (clone proaspăt sau `my-context/` golit), pornește automat onboarding-ul — același flux ca `/install`, pe care îl poți rula și manual oricând. Te întreabă:
 
+- dacă ai documente sau context despre firmă (fișiere în `my-context/assets/`, site, ce știe alt AI), pe care le citește înainte de restul întrebărilor,
 - pe ce lucrezi (context business/proiect, terminologie),
 - cu cine lucrezi (oameni, roluri),
 - ce tool-uri folosești (Gmail, Jira, Slack…), ca să conecteze MCP-urile potrivite.

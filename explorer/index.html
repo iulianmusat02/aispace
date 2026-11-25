@@ -278,6 +278,7 @@
       intro: 'Durează cam 10 minute. AI-ul te întreabă cine ești, cu ce se ocupă firma și ce tool-uri folosiți.',
       steps: [
         { t: 'Scrie comanda de mai jos în Claude Code.', cmd: '/install' },
+        { t: 'Dacă ai documente despre firmă (prezentare, ofertă, proceduri), le pui în Documente când te întreabă. Le citește și nu te mai întreabă ce scrie în ele.', room: 'library' },
         { t: 'Răspunde la întrebări, pe rând. Unde nu știi, poți sări.' },
         { t: 'La final verifici ce a înțeles. Abia atunci scrie fișierele cu profilul tău și al firmei.', room: 'library' },
         { t: 'Se deschide dashboard-ul. O singură dată, din Setări, alegi folderul proiectului.', room: 'desk' }
