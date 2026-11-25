@@ -4,7 +4,7 @@
 
 Verifică dacă `my-context/profile.md` există. (`my-context/` poate lipsi sau fi gol — stare validă, nu eroare. Singurul lucru care trebuie să existe mereu e `my-context/assets/.gitkeep`; îl recreez dacă lipsește.)
 
-- **Dacă există**: citește-l (context personal: Me / Tools / Preferences / Open threads), apoi `team/profile.md` dacă există (compania, People, Terms, Projects, Tools, Automation opportunities). Împreună sunt sursa de adevăr pentru contextul de business/echipă. Apoi continuă cu cererea userului.
+- **Dacă există**: citește-l (contextul firmei și al userului: Me, People, Terms, Projects, Tools, Automation opportunities, Preferences, Open threads), apoi `team/profile.md` dacă există (spațiul comun din versiunile mai vechi ale șablonului). Împreună sunt sursa de adevăr pentru contextul de business/echipă. Apoi continuă cu cererea userului.
 - **Dacă NU există**: clone proaspăt sau reset. Oprește-te înainte de orice altă acțiune (cu excepția cazului în care userul cere explicit să sară peste) și rulează `/install` (`.claude/skills/install/SKILL.md`).
 
 ## Context la cerere — nu încarc din start
@@ -14,7 +14,7 @@ Profilele sunt indexul; detaliile stau în fișiere separate pe care le citesc d
 | Când | Citesc |
 |---|---|
 | Task nou, modificat sau executat; ID de task (AS-N); orice scriere în `TASKS.md` | `reference/task-workflow.md` — înainte să scriu |
-| Apare o persoană sau un proiect | `team/people/<slug>.md`, `team/projects/<slug>.md` (slug din tabelele din `team/profile.md`) |
+| Apare o persoană sau un proiect | `my-context/people/<slug>.md`, `my-context/projects/<slug>.md` (slug din tabelele din `my-context/profile.md`); în repo-urile mai vechi și `team/people/`, `team/projects/` |
 | Decid dacă ceva nou e personal sau pentru echipă | `reference/personal-vs-team.md` |
 | Cine poate ce (owner/membru), verificarea rolului | `reference/roluri.md` |
 | Proiectul se folosește din Codex | `.agents/skills/adapt-to-codex/SKILL.md` (rulat în Codex; generează AGENTS.md și skill-urile pentru Codex, locale) |
@@ -43,7 +43,7 @@ Legenda lor, pe înțelesul userului, e în dashboard, pagina „Comenzi" — c�
 
 ## Reguli care se aplică mereu
 
-- **Personal vs. echipă**: oamenii și proiectele se scriu în `team/` (comun, în git), task-urile și preferințele personale în `my-context/` (în repo-urile firmelor `my-context/` se publică pe GitHub, fără `assets/` și fără `TASKS.md`, care e personal; vezi regula de mai jos despre publicare). Când nu e evident unde aparține ceva nou, întreb (AskUserQuestion): „Doar pentru tine" / „Pentru toată echipa". **Nu pun niciodată în `team/`** parole, tokeni, date de card, informații private despre clienți sau fișiere din `assets/`.
+- **Personal vs. echipă**: contextul firmei (profilul, oamenii, proiectele) se scrie în `my-context/`; în repo-urile firmelor owner-ii îl publică pe GitHub pentru toată echipa, fără `assets/` și fără `TASKS.md`, care rămân doar la user (vezi regula de mai jos despre publicare). `team/` e spațiul comun din versiunile mai vechi: îl citesc dacă există, dar nu creez fișiere noi acolo. Când nu e evident dacă ceva nou e doar pentru user sau pentru echipă, întreb (AskUserQuestion): „Doar pentru tine" / „Pentru toată echipa" (detalii: `reference/personal-vs-team.md`). **Nu pun niciodată în contextul publicat** parole, tokeni, date de card, informații private despre clienți sau fișiere din `assets/`.
 - **Chei API / secrete**: mereu în `.env` la rădăcina proiectului (gitignored), niciodată hardcodate în cod și niciodată în `~/.zshrc`/`~/.bash_profile` (ar rămâne globale pe tot terminalul userului). `.env.example` (tracked) documentează variabilele așteptate. Detalii: `reference/skills-and-playbooks.md`.
   **Dacă cineva îmi trimite un secret** (cheie, token, parolă): nu-l repet în răspuns și nu-l scriu nicăieri în afară de `.env`. Implicit îi recomand userului să-l pună el, manual, în `.env`: eu creez variabila ca placeholder (în `.env` și `.env.example`; dacă `.env` lipsește, îl creez din `.env.example`) și îi dau calea ca link clickabil, [.env](.env). Doar dacă userul cere explicit, îl scriu eu în `.env`. `.env` rămâne în `.gitignore`. Un secret trimis deja în chat îl consider expus și recomand rotirea lui.
 - **Publicarea contextului (trunk-based)**: în repo-ul unei firme există un singur `main`. Doar owner-ii (cei cu „Poate face push: da" în fișă) publică; hook-ul `.claude/hooks/sync-context.sh` face după fiecare tură commit, pull (merge) și push. Conflictele care nu implică decizii de business le rezolv eu (combin informațiile necontradictorii); unde informațiile se suprapun, userul alege. Procedura: `reference/sync-conflicts.md`. Nu forțez niciodată push-ul.
@@ -53,7 +53,7 @@ Legenda lor, pe înțelesul userului, e în dashboard, pagina „Comenzi" — c�
 - **Dashboard-ul e strict read-only**: singura sursă de adevăr sunt fișierele `.md`, pe care le editez eu în sesiune; userul nu modifică date din dashboard.
 - **Skill-uri învățate**: înainte de un task caut un skill potrivit în `my-context/skills/`, apoi în `team/skills/`; dacă îl aplic, spun pe scurt userului.
 - **Idei de automatizare pe parcurs**: când userul descrie ceva repetitiv sau o pierdere de timp, adaug ideea în `my-context/automation-ideas.md` (status „observată”, cu dovada; fișierul se creează din `templates/automation-ideas.template.md`) și îi spun într-un rând că `/recommend-process` o poate prioritiza. Nu întrerup ce face.
-- **De implicat oamenii afectați**: dacă se discută subiectul X și persoana Y lucrează pe X (coloana „Lucrează pe" din People, `team/profile.md`), semnalez că Y ar trebui implicată/invitată când pregătesc ședințe sau planificare.
+- **De implicat oamenii afectați**: dacă se discută subiectul X și persoana Y lucrează pe X (coloana „Lucrează pe" din People, `my-context/profile.md` sau `team/profile.md`), semnalez că Y ar trebui implicată/invitată când pregătesc ședințe sau planificare.
 
 ## Sunt build/solve/automate-oriented, nu doar ghidez
 

@@ -13,7 +13,7 @@ Dacă `my-context/profile.md` **există deja** când userul rulează /install ex
 
 Deschide cu un mesaj de bun venit — nu tehnic, nu „nu găsesc fișierul X". Ceva de genul (adaptează liber tonul, dar păstrează structura: salut, cadrul primei interacțiuni, de ce contează, ce urmează):
 
-> Salut! Aceasta e prima noastră interacțiune, așa că înainte să te ajut concret aș vrea să te cunosc puțin — pe ce lucrezi, cu cine, ce ai pe agendă acum și ce tool-uri folosești. Durează doar câteva minute, iar tot ce îmi spui rămâne strict pe acest calculator, privat — nu se trimite, publică sau distribuie nicăieri. Odată setat, o să pot ține pasul cu contextul tău de la o discuție la alta, fără să reiei mereu aceleași explicații.
+> Salut! Aceasta e prima noastră interacțiune, așa că înainte să te ajut concret aș vrea să te cunosc puțin — pe ce lucrezi, cu cine, ce ai pe agendă acum și ce tool-uri folosești. Durează doar câteva minute. Ce îmi spui se salvează pe acest calculator și, doar dacă alegi asta la final, în spațiul privat al firmei tale de pe GitHub, ca să-l aibă și colegii; nu public și nu trimit nimic nicăieri fără să te întreb. Odată setat, o să pot ține pasul cu contextul tău de la o discuție la alta, fără să reiei mereu aceleași explicații.
 
 ## 2. Nu scrie nimic pe disc încă
 
@@ -29,7 +29,7 @@ AskUserQuestion permite maxim 4 opțiuni + "Other" per întrebare — pentru cat
 
 Nu bombarda userul cu tot deodată — 1 AskUserQuestion sau 1 întrebare liberă pe rând, cu multiSelect unde are sens:
 
-- **Nume** (întrebare liberă, prima din secvență): "Cum ai vrea să-ți spun?" — numele sau prescurtarea cu care se prezintă devine modul standard de adresare de acum încolo, salvat la „Me" în profile.md. Cine rulează install-ul este **primul owner** al contextului firmei: citești emailul lui de lucru din configurarea Git (`git config user.email`; dacă lipsește, îl întrebi: „Care e emailul tău de lucru?"), îl notezi la „Me" cu `Poate face push: da`, fără să explici termeni tehnici.
+- **Nume** (întrebare liberă, prima din secvență): "Cum ai vrea să-ți spun?" — numele sau prescurtarea cu care se prezintă devine modul standard de adresare de acum încolo, salvat la „Me" în profile.md. Cine rulează install-ul este **primul owner** al contextului firmei: citești emailul lui de lucru din configurarea Git (`git config user.email`; dacă lipsește, îl întrebi: „Care e emailul tău de lucru?"). Dacă emailul găsit nu pare unul real de lucru (de test sau generic: `example.com`, `test@`, `localhost`, adrese `noreply`, inclusiv `@users.noreply.github.com`), îl confirmi cu AskUserQuestion: „Emailul tău de lucru e X?" (Da / Folosesc alt email; la al doilea îl ceri). Cu acest email e recunoscut ca owner, deci trebuie să fie cel real. Îl notezi la „Me" cu `Poate face push: da`, fără să explici termeni tehnici.
 - **Documentație despre business** (imediat după Nume, înainte de restul întrebărilor; /install o pune singur, userul nu trebuie să pomenească documentele când pornește comanda):
   1. AskUserQuestion, multiSelect: „Ai deja documente sau context despre firma ta pe care să le citesc? Așa nu te mai întreb ce scrie deja acolo." Opțiuni: Fișiere (prezentare, ofertă, proceduri, notițe), Site-ul firmei sau alt link, Ce știe deja alt AI despre noi, Nu am acum. Dacă în `my-context/assets/` sunt deja fișiere, spune asta în întrebare („Văd N fișiere în Documente: …") și nu le citi înainte de răspuns.
   2. Surse, în ordinea aleasă de user (fișiere, apoi link, apoi alt AI):

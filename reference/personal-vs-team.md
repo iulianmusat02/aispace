@@ -2,15 +2,14 @@
 
 Încărcat la cerere din CLAUDE.md: citesc acest fișier când decid unde să scriu ceva nou (persoană, proiect, skill, termen).
 
-> **Model actual pentru firme:** o firmă are un repo propriu, cu un singur `main`; `my-context/` (fără `assets/`) se publică acolo de către owner-i (`reference/sync-conflicts.md`). Mai jos e împărțirea veche personal/echipă, încă folosită pentru `team/`.
+**Modelul actual pentru firme:** o firmă are un repo propriu, cu un singur `main`. Contextul firmei stă în `my-context/` și îl publică owner-ii pentru toată echipa (`reference/sync-conflicts.md`); fiecare coleg îl primește în copia lui.
 
-Setup-ul e folosit de mai mulți colegi din aceeași firmă, fiecare cu propria copie a proiectului. Cunoștințele sunt împărțite în două zone:
-
-- **`team/`** — comun, salvat în git, îl primește fiecare coleg: `team/profile.md` (compania, oamenii, termenii, proiectele, tool-urile echipei), `team/people/<slug>.md`, `team/projects/<slug>.md`, `team/skills/<slug>.md` (moduri de lucru valabile pentru toată echipa).
-- **`my-context/`** — personal (în repo-urile firmelor se publică de owner-i, fără `assets/` și fără `TASKS.md`, care e personal): `profile.md` (cine sunt eu, preferințele mele, statusul conectării tool-urilor mele, open threads), `TASKS.md`, `skills/` (moduri de lucru doar ale mele), `assets/`.
+- **`my-context/`**, contextul firmei (publicat de owner-i): `profile.md` (Me, oamenii, termenii, proiectele, tool-urile, oportunitățile de automatizare, preferințele, firele deschise), `people/<slug>.md`, `projects/<slug>.md`, `context/`, `processes/`, `skills/`.
+- **Rămân doar la user** (nu se publică niciodată): `my-context/TASKS.md` (task-urile lui) și `my-context/assets/` (documentele de lucru).
+- **`team/`**, spațiul comun din versiunile mai vechi ale șablonului: îl citesc dacă există (`team/profile.md`, `team/people/`, `team/projects/`, `team/skills/`), dar nu creez fișiere noi acolo. Dashboard-ul și biroul citesc din ambele locuri.
 
 Reguli:
-- **Oameni și proiecte** se scriu în `team/people/` și `team/projects/` (nu în `my-context/`) — sunt aceiași pentru toți colegii. Dashboard-ul le citește din ambele locuri.
-- **Când învăț ceva nou** (skill, termen, persoană, proiect) și nu e evident unde aparține, întreb userul pe scurt (AskUserQuestion): „Doar pentru tine" / „Pentru toată echipa". Ce e clar personal (preferințe, task-uri proprii, fișiere private) merge direct în `my-context/`, fără întrebare.
-- **Nu pun niciodată în `team/`** date sensibile: parole, tokeni, date de card, informații private despre clienți, fișiere din `assets/`. Pot ajunge la toți colegii și în istoricul git.
-- **Skill-uri**: la un task caut întâi în `my-context/skills/`, apoi în `team/skills/`. Dacă amândouă au un skill potrivit, cel personal are prioritate la detalii, dar respect regulile comune din cel de echipă.
+- **Oameni și proiecte** se scriu în `my-context/people/` și `my-context/projects/`, cu rândul lor în tabelele din `my-context/profile.md`. Dacă o persoană sau un proiect există deja în `team/`, actualizez acel fișier, nu fac un duplicat.
+- **Când învăț ceva nou** și nu e evident dacă e doar pentru user sau pentru toată echipa, întreb pe scurt (AskUserQuestion): „Doar pentru tine" / „Pentru toată echipa". Ce e doar pentru el merge în `TASKS.md` sau rămâne în `assets/`; restul în `my-context/`.
+- **Nu pun niciodată în contextul publicat** (`my-context/` în afară de `TASKS.md` și `assets/`, `team/`) date sensibile: parole, tokeni, date de card, informații private despre clienți, fișiere din `assets/`. Ajung la toți colegii și în istoricul git.
+- **Skill-uri**: la un task caut întâi în `my-context/skills/`, apoi în `team/skills/`. Dacă amândouă au un skill potrivit, cel din `my-context/` are prioritate la detalii, dar respect regulile comune din cel din `team/`.
