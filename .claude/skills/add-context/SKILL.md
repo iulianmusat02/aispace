@@ -9,7 +9,7 @@ description: Adaugă cunoștințe despre firmă în my-context/ din linkuri, doc
 
 ## 1. Sursa
 
-AskUserQuestion (multiSelect): linkuri / documente din `my-context/assets/` (acolo le pune userul; folderul rămâne local și nu se publică) / memoria altui AI (userul o lipește în chat). Pentru „memoria altui AI": îl ghidez să ceară celuilalt AI un rezumat al tot ce știe despre firmă și să-l lipească aici.
+AskUserQuestion (multiSelect): linkuri / documente din `my-context/assets/` (acolo le pune userul; se publică pentru echipă, iar ce e doar al lui stă în `my-context/private/`) / memoria altui AI (userul o lipește în chat). Pentru „memoria altui AI": îl ghidez să ceară celuilalt AI un rezumat al tot ce știe despre firmă și să-l lipească aici.
 
 Citesc sursele singur: linkuri cu WebFetch, fișiere din `assets/` cu skill-urile potrivite (pdf, docx, xlsx).
 

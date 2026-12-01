@@ -1,11 +1,11 @@
 ---
 name: sync
-description: Salvează și partajează modificările contextului firmei și aduce modificările colegilor. Pentru owner-i publică (după verificarea datelor personale și a cheilor, cu o notă clară: ce, de ce, cine a cerut); pentru membri doar descarcă. Când doi oameni au schimbat aceleași rânduri, întreabă ce variantă rămâne. Folosește-l când userul scrie /sync sau vrea să publice ori să primească ultimele modificări.
+description: Salvează și partajează modificările contextului firmei și aduce modificările colegilor. Pentru owner-i publică (după verificarea datelor personale și a cheilor, cu o notă clară: ce, de ce, cine a cerut); pentru membri doar descarcă (lucru pe care hook-ul îl face oricum înainte de fiecare cerere). Când doi oameni au schimbat aceleași rânduri, întreabă ce variantă rămâne. Folosește-l când userul scrie /sync sau vrea să publice ori să primească ultimele modificări.
 ---
 
 # /sync — salvează și partajează
 
-Hook-ul `.claude/hooks/sync-context.sh` face deja asta automat după fiecare tură, la owner-i, cu o notă generică. `/sync` e varianta manuală, pentru o modificare importantă cu o notă bună, sau când automatul a eșuat. Procedura conflictelor e în `reference/sync-conflicts.md`.
+Hook-urile fac deja asta automat: `.claude/hooks/pull-context.sh` aduce modificările colegilor înainte de fiecare cerere, la toată lumea, iar `.claude/hooks/sync-context.sh` publică după fiecare tură, la owner-i, cu o notă generică. `/sync` e varianta manuală, pentru o modificare importantă cu o notă bună, sau când automatul a eșuat. Procedura conflictelor e în `reference/sync-conflicts.md`.
 
 ## 0. Rolul
 
@@ -13,7 +13,7 @@ Hook-ul `.claude/hooks/sync-context.sh` face deja asta automat după fiecare tur
 
 ## 1. Ce s-a schimbat
 
-`git status` și `git diff` pe `my-context/` și `.claude/skills/` (nu `assets/`, nu `TASKS.md`). Rezum în limbaj de business. Dacă nu e nimic, trec direct la primire.
+`git status` și `git diff` pe `my-context/` și `.claude/skills/` (nu `private/`, nu `TASKS.md`). Rezum în limbaj de business. Dacă nu e nimic, trec direct la primire.
 
 ## 2. Primire (toți)
 

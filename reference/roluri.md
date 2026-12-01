@@ -20,12 +20,12 @@ Dacă `git config user.email` e gol, nu pot recunoaște userul: îl întreb emai
 |---|---|---|
 | Citește contextul, folosește skill-urile, `/guide`, `/history`, `/quiz` | da | da |
 | `/planning` (task-uri personale, rămân pe calculatorul lui) | da | da |
-| `/sync`: primește modificările celorlalți | da | da |
+| Primește modificările celorlalți (singur, înainte de fiecare cerere, sau cu `/sync`) | da | da |
 | `/sync`: publică modificări în spațiul comun | da | nu |
 | `/process`: construiește automatizarea sau skill-ul | da | nu, scrie o cerere către un owner |
-| `/add-context`, `/add-teammate`, `/update-template`, restaurare din `/history` | da | nu |
+| `/add-context`, `/add-teammate`, `/remove-teammate`, `/update-template`, restaurare din `/history` | da | nu |
 
-Un membru poate lucra local, dar nu publică: hook-ul de sync îl oprește, iar la `/add-teammate` membrii primesc pe GitHub acces doar de citire.
+Un membru primește singur ce publică owner-ii (hook-ul `pull-context.sh`, înainte de fiecare cerere) și poate lucra local, dar nu publică: hook-ul de sync îl oprește, iar la `/add-teammate` membrii primesc pe GitHub acces doar de citire.
 
 ## Limite
 

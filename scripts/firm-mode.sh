@@ -2,7 +2,7 @@
 # Trece un repo creat din șablonul AISpace în „modul firmă": contextul firmei (my-context/, team/,
 # manifestul șablonului) încetează să fie ignorat de git, ca să poată fi publicat pentru echipă.
 # Șterge din .gitignore blocul dintre marcajele AISPACE-TEMPLATE-ONLY; restul regulilor rămân
-# (TASKS.md, assets/, .env, explorer/live/ sunt ignorate mereu).
+# (TASKS.md, private/, .env, explorer/live/ sunt ignorate mereu).
 # Refuză în repo-ul-șablon (adresa din .claude/template-source) și fără un remote origin.
 # Rulat de /install, pasul 7. Se poate rula de mai multe ori: a doua oară nu mai are ce face.
 # Uz: scripts/firm-mode.sh
@@ -41,4 +41,4 @@ rm -f .gitignore.tmp
 git rm --cached --ignore-unmatch -q my-context/TASKS.md >/dev/null 2>&1 || true
 
 echo "Modul firmă activ pentru $(norm "$ORIGIN")."
-echo "Se publică de acum: my-context/ (fără TASKS.md și assets/), team/, .claude/template-manifest.txt."
+echo "Se publică de acum: my-context/ (fără TASKS.md și private/), team/, .claude/template-manifest.txt."

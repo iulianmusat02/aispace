@@ -244,6 +244,7 @@
     ['quiz', 'toți', 'vrei un quiz despre AI'], ['sync', 'toți', 'publici sau primești modificări'],
     ['history', 'toți', 'vrei să vezi ce s-a schimbat'], ['add-context', 'owner', 'adaugi cunoștințe despre firmă'],
     ['add-teammate', 'owner', 'vine un coleg nou'],
+    ['remove-teammate', 'owner', 'pleacă cineva din echipă'],
     ['update-template', 'owner', 'aduci o versiune nouă a șablonului']
   ].map(([name, who, when]) => ({ name, who, when, description: '', template: true }));
 
@@ -438,7 +439,7 @@
     { id: 'teammate', title: 'Un coleg primește modificările', intro: 'Cum ajunge la colegi ce ai schimbat tu.',
       beats: [
         { say: 'Ai salvat o modificare. E acum pe GitHub, în copia voastră privată.', room: 'github', do: [['note', 'change', 'github', 'prețuri noi']] },
-        { say: 'Colegul tău deschide Claude Code și scrie /sync.', room: 'team', do: [['spawn', 'coleg', 'team', 'pawn']] },
+        { say: 'Colegul tău îi cere ceva lui Claude. Înainte să răspundă, Claude verifică GitHub.', room: 'team', do: [['spawn', 'coleg', 'team', 'pawn']] },
         { say: 'Modificarea vine la el. De acum, AI-ul lui știe și el prețurile noi.', room: 'team', do: [['fly', 'change', 'team']] },
         { say: 'Dacă ați schimbat amândoi același lucru diferit, el alege ce rămâne.', room: 'team', do: [] }
       ] },
@@ -596,6 +597,11 @@
     // firma
     const comp = sectionOf(teamText, 'Compania').split('\n').filter(l => l.trim() && !l.trim().startsWith('<!--'));
     let line = comp.length ? stripMd(comp[0]) : '', name = line ? line.split(/\s+[—-]\s+/)[0] : '';
+    if (!name) for (const base of ['team', 'my-context']) {  // prima frază din context/company.md („Brand Bounce SRL: agenție…”)
+      const ls = (await readText(`${base}/context/company.md`) || '').split('\n').filter(l => l.trim() && !/^\s*(#|<!--|\||-)/.test(l));
+      const m = ls.length && ls[0].match(/^\s*\**([^:*.]{2,60}?)\**\s*:/);
+      if (m) { name = stripMd(m[1]).trim().replace(/\s+(SRL|S\.R\.L\.|SA|S\.A\.|PFA)$/, ''); line = stripMd(ls[0].slice(m[0].length)).trim().split(/\s*[(,;]|\.\s/)[0]; break; }
+    }
     if (!name) for (const [text, base] of [[teamText, 'team'], [me, 'my-context']]) {
       const rows = tableRows(sectionOf(text, 'Projects').split('### Module')[0]);
       if (rows[0] && rows[0][0]) {
@@ -857,7 +863,7 @@
     } else if (id === 'github') {
       h += `<p>Copia privată a sistemului vostru. De aici primesc colegii ultimele modificări.</p>`;
       h += d.repoUrl ? `<div class="item"><b>Legat de</b><small>${esc(d.repoUrl)}</small></div>` : '<p>Încă nu e legat de GitHub.</p>';
-      h += `<p>Ca să primești ce au schimbat alții, scrie <span class="cmd">/sync</span>.</p>`;
+      h += `<p>Ce au schimbat alții vine singur, înainte de fiecare cerere. Ca să-l aduci pe loc, scrie <span class="cmd">/sync</span>.</p>`;
     } else if (id === 'routines') {
       const list = d.routines || [];
       h += `<p>Sarcini pe care Claude le face singur, la ore fixe, fără să i le ceri de fiecare dată. Fiecare stâlp e un routine; becul verde înseamnă că e pornit.</p>`;

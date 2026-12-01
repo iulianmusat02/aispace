@@ -3,7 +3,7 @@
 # Stop hook pentru repo-urile firmelor care folosesc AISpace (trunk-based, un singur main).
 # După fiecare tură, DOAR un owner (vezi „Poate face push" în fișa lui):
 #   1. comite contextul: my-context/, team/, .claude/skills/, plus .gitignore și .claude/template-manifest.txt
-#      (scrise o dată, la /install; assets/ și TASKS.md rămân în afara git prin .gitignore),
+#      (scrise o dată, la /install; private/ și TASKS.md rămân în afara git prin .gitignore),
 #   2. aduce ce a publicat altcineva (merge),
 #   3. publică. La conflict: oprește merge-ul și îi cere lui Claude să urmeze
 #      reference/sync-conflicts.md (userul alege când informațiile se contrazic).

@@ -15,7 +15,7 @@ Aflu ce vrea: o persoană, un fișier, o perioadă, „ce e nou de ieri". Ce pot
 
 - Dau o listă scurtă, cronologică: data, autorul, ce s-a schimbat (rezumat al diferenței, nu mesajul brut).
 - „De ce": din mesajul salvării, dacă are unul clar. Salvările automate au nota generică „Update my-context", deci motivul îl deduc din diferență și spun că e o deducere. Pentru note mai bune recomand `/sync` la modificările importante.
-- **Ce nu apare în istoric**: `TASKS.md` (personal) și `assets/` nu sunt salvate în spațiul comun, deci nu au istoric.
+- **Ce nu apare în istoric**: `TASKS.md` și `private/` (personale) nu sunt salvate în spațiul comun, deci nu au istoric.
 
 ## 3. Restaurare (doar owner-i)
 

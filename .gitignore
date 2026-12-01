@@ -2,10 +2,10 @@
 # Mereu ignorate: și în repo-ul-șablon, și în repo-urile firmelor
 # ---------------------------------------------------------------
 
-# Zona de fișiere de lucru: folderul există după clonare (.gitkeep), dar ce se pune
-# în el (tabele, documente, poze) e personal și nu ajunge niciodată în git.
-/my-context/assets/*
-!/my-context/assets/.gitkeep
+# Fișierele personale: folderul există după clonare (.gitkeep), dar ce se pune în el
+# nu ajunge niciodată în git. Documentele din my-context/assets/ se publică pentru echipă.
+/my-context/private/*
+!/my-context/private/.gitkeep
 
 # Task-urile sunt personale: fiecare utilizator își are propriul TASKS.md local,
 # care nu se publică niciodată (nici în repo-urile firmelor).
@@ -43,6 +43,9 @@
 # Nu edita marcajele: scriptul le caută exact.
 /my-context/*
 !/my-context/assets/
+/my-context/assets/*
+!/my-context/assets/.gitkeep
+!/my-context/private/
 /team/*
 !/team/skills/
 /team/skills/*

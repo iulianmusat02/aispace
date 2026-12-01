@@ -1,13 +1,13 @@
 ---
 name: add-teammate
-description: Adaugă un coleg în echipă (fișa lui, dacă poate publica sau doar citi), îl invită pe GitHub cu accesul potrivit și scrie un mesaj de bun venit cu un singur lucru de lipit în AI-ul lui. Tratează și plecarea cuiva din echipă. Doar pentru owner-i. Folosește-l când userul scrie /add-teammate, vrea să adauge un om nou sau spune că cineva pleacă.
+description: Adaugă un coleg nou în echipă (fișa lui, dacă poate publica sau doar citi), îl invită pe GitHub cu accesul potrivit și scrie un mesaj de bun venit cu un singur lucru de lipit în AI-ul lui. Doar pentru owner-i. Folosește-l când userul scrie /add-teammate sau vrea să adauge un om nou. Plecările sunt la /remove-teammate.
 ---
 
-# /add-teammate — om nou sau plecare din echipă
+# /add-teammate — om nou în echipă
 
 **Doar owner-i** (`reference/roluri.md`). Pentru oamenii adăugați la `/install` nu e nevoie; acesta e pentru cei ce vin după.
 
-## A. Adăugare
+`/add-teammate` înseamnă mereu un om nou: nu întreb dacă e adăugare sau plecare, încep direct cu datele lui. Dacă userul spune că cineva pleacă, îl trimit la `/remove-teammate`.
 
 1. **Date** (câte una pe rând, ce reiese deja nu mai întreb): nume, rol, emailul de lucru, proiectele pe care lucrează.
 2. **Poate publica?** AskUserQuestion (Da / Nu): „Poate [nume] să modifice și să publice contextul firmei?" La Da, emailul e obligatoriu. Implicit recomand **Nu** (doar citire).
@@ -19,10 +19,3 @@ description: Adaugă un coleg în echipă (fișa lui, dacă poate publica sau do
 
    Plus nota: emailul din Git trebuie să fie cel din fișa lui (`<email>`), ca să fie recunoscut.
 6. Un coleg nou nu are `TASKS.md`; `/planning` i-l creează.
-
-## B. Plecare din echipă
-
-1. Confirmare explicită (AskUserQuestion) cu numele persoanei.
-2. Scot accesul de pe GitHub (`gh api -X DELETE repos/<owner>/<repo>/collaborators/<utilizator>`), doar după confirmare.
-3. În fișa lui pun `**Poate face push:** nu` și `**Stare:** a plecat` (nu șterg fișa: istoricul rămâne). Întreb cine preia proiectele și procesele pe care le deținea și actualizez legăturile.
-4. Spun că orice cheie sau parolă la care avea acces trebuie schimbată.
