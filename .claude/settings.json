@@ -69,6 +69,16 @@
         "hooks": [
           {
             "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pull-context.sh",
+            "timeout": 20,
+            "statusMessage": "Aduc modificările colegilor..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/explorer-live.py",
             "timeout": 5
           }

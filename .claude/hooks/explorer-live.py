@@ -115,6 +115,19 @@ def where(tool, inp):
             return "working", "gate", "", "Verifică și salvează o versiune"
         if re.search(r"\.env\b", cmd):
             return "working", "safe", "", "Lucrează cu cheile"
+        # cat / grep / sed pe fișierele firmei: robotul merge în camera fișierului, ca la Read
+        for m in re.finditer(r"(?:^|[\s/'\"])((?:my-context|team|reference|templates|playbooks|\.claude/skills)(?:/[\w./-]*)?)(?=$|[\s;|&'\")])", cmd):
+            r = m.group(1).rstrip(".")
+            if "/" not in r.rstrip("/") and not r.startswith(".claude"):  # doar folderul: contează doar la căutări
+                if not re.search(r"\b(ls|grep|rg|find)\b", cmd):
+                    continue
+                r = r.rstrip("/") + "/"
+            room = room_for_path(r)
+            if room != "desk":
+                target = skill_target(r) if room in ("workshop", "custom") else (r if room == "library" else "")
+                if re.match(r"\s*(cd\s+\S+\s*[;&]+\s*)?(ls|grep|rg|find)\b", cmd):
+                    return "working", room, target, "Caută prin fișiere"
+                return "working", room, target, f"Citește {os.path.basename(r) or r}"
         return "working", "desk", "", "Rulează o comandă"
     if tool == "WebSearch":
         return "working", "web", "", "Caută pe internet"
@@ -352,20 +365,31 @@ def cache_routines(ev):
     write_atomic(ROUTINES_CACHE, json.dumps(cache, ensure_ascii=False))
 
 
+TASKS_DIR = os.path.expanduser("~/.claude/scheduled-tasks")
+
+
+def task_here(tid):
+    """Sarcinile programate din aplicația Claude sunt comune pentru tot calculatorul (toate firmele și proiectele).
+    Arăt doar sarcinile al căror text pomenește folderul acestui spațiu de lucru; cele fără folder nu se pot lega de firmă."""
+    text = read(os.path.join(TASKS_DIR, os.path.basename(str(tid)), "SKILL.md")) or ""
+    roots = {os.path.abspath(ROOT), os.path.realpath(ROOT)}
+    return any(re.search(re.escape(r) + r"(?![\w.-])", text) for r in roots)
+
+
 def gather_routines():
     try:
         cache = json.loads(read(ROUTINES_CACHE) or "{}")
     except ValueError:
         cache = {}
-    out = [dict(r, source="aplicația Claude") for r in cache.get("local", [])]
+    out = [dict(r, source="aplicația Claude") for r in cache.get("local", []) if task_here(r.get("id", ""))]
     out += [dict(r, source="cloud") for r in cache.get("cloud", [])]
     known = {r["id"] for r in out}
     # taskuri locale care nu apar încă în listă: din fișiere, fără program
     if "local" not in cache:
-        for p in sorted(glob.glob(os.path.expanduser("~/.claude/scheduled-tasks/*/SKILL.md"))):
+        for p in sorted(glob.glob(os.path.join(TASKS_DIR, "*", "SKILL.md"))):
             fm = frontmatter(read(p))
             tid = fm.get("name") or os.path.basename(os.path.dirname(p))
-            if tid not in known:
+            if tid not in known and task_here(os.path.basename(os.path.dirname(p))):
                 out.append({"id": tid, "title": tid, "description": fm.get("description", ""), "schedule": "",
                             "cron": "", "enabled": None, "next": "", "last": "", "source": "aplicația Claude"})
     return out
@@ -496,6 +520,15 @@ def gather():
     comp = [l for l in section(team_text, "Compania").splitlines() if l.strip() and not l.strip().startswith("<!--")]
     company_line = strip_md(comp[0]) if comp else ""
     company_name = re.split(r"\s+[—-]\s+", company_line, 1)[0] if company_line else ""
+    if not company_name:  # altfel: prima frază din context/company.md („Brand Bounce SRL: agenție…”)
+        for base in ("team", "my-context"):
+            lines = [l for l in read(os.path.join(ROOT, f"{base}/context/company.md")).splitlines()
+                     if l.strip() and not l.lstrip().startswith(("#", "<!--", "|", "-"))]
+            m = re.match(r"\s*\**([^:*.]{2,60}?)\**\s*:", lines[0]) if lines else None
+            if m:
+                company_name = re.sub(r"\s+(SRL|S\.R\.L\.|SA|S\.A\.|PFA)$", "", strip_md(m.group(1)).strip())
+                company_line = re.split(r"\s*[(,;]|\.\s", strip_md(lines[0][m.end():]).strip())[0]
+                break
     if not company_name:  # altfel: primul proiect mare (la o firmă mică e chiar firma)
         for text, base in ((team_text, "team"), (me_text, "my-context")):
             rows = table_rows(section(text, "Projects").split("### Module")[0])
